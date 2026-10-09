@@ -1,0 +1,31 @@
+/* Night vault tokens. Reasons for each value live in DESIGN.md. */
+:root {
+  color-scheme: dark;
+
+  --vault: #0a0910;
+  --panel: #13121c;
+  --paper: #ece6d8;
+  --muted: #a39c8e;
+  --ink: #8f8bf5;
+  --ink-hover: #b0adff;
+  --brass: #c9a45c;
+  --brass-hover: #dbb978;
+
+  --rule: rgb(236 230 216 / 0.14);
+  --rule-strong: rgb(236 230 216 / 0.32);
+
+  --font-display: 'Gloock', Georgia, 'Times New Roman', serif;
+  --font-body: 'Radio Canada Big', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-control: 4px;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --max: 72rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+}
