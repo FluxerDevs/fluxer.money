@@ -7,6 +7,6 @@ export const SITE = {
 
 export const FLUXER_APP_URL = 'https://fluxer.app';
 
-// TODO: paste the Fluxer community invite URL here. While empty, every
-// "Discuss it on Fluxer" button renders as a visible "link coming soon" label.
-export const FLUXER_INVITE_URL = '';
+// While empty, every "Discuss it on Fluxer" button renders as a visible
+// "link coming soon" label instead of a link.
+export const FLUXER_INVITE_URL = 'https://fluxer.gg/dh9m2Iqo';
