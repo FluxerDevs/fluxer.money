@@ -1,0 +1,51 @@
+---
+interface Props {
+  numeral: string;
+  title: string;
+  id: string;
+}
+
+const { numeral, title, id } = Astro.props;
+---
+
+<section class="article" aria-labelledby={id}>
+  <p class="numeral" aria-hidden="true">{numeral}</p>
+  <div class="body">
+    <h3 id={id}><span class="visually-hidden">Article {numeral}: </span>{title}</h3>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .article {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .numeral {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 0.9;
+    color: var(--brass);
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    margin-bottom: var(--space-3);
+  }
+
+  @media (max-width: 44rem) {
+    .article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-1);
+      padding-block: var(--space-3) var(--space-4);
+    }
+
+    .numeral {
+      font-size: 2.25rem;
+    }
+  }
+</style>

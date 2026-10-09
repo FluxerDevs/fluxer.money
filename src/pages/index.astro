@@ -1,0 +1,532 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import Article from '../components/Article.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import CommunityLink from '../components/CommunityLink.astro';
+---
+
+<Base>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">A central bank for Fluxer communities.</h1>
+      <p class="lede">
+        One shared reserve, a published limit on how much new money can be issued, and a way for
+        verified communities to see their economy and ask for more when they need it.
+      </p>
+      <p class="proposal-note">This is a proposal. Nothing here is live yet.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#charter">Read the charter</a>
+        <CommunityLink />
+      </div>
+    </div>
+    <Mark class="hero-mark" size="100%" label="fluxer.money mark: a coin with a barred F" />
+  </section>
+
+  <section id="charter" class="charter wrap" aria-labelledby="charter-title">
+    <header class="charter-head">
+      <h2 id="charter-title">The charter</h2>
+      <p>
+        Five articles. Each one is a starting point, and every one of them is expected to change as
+        Fluxer grows.
+      </p>
+    </header>
+
+    <Article numeral="I" title="The reserve" id="art-reserve">
+      <div class="split split-diagram">
+        <div class="prose">
+          <p>
+            All money in the system comes from a single global reserve. The bank issues it, keeps
+            the record of where it went, and is the only party that can create more.
+          </p>
+          <p>
+            Communities, bots, and platforms hold balances and move money between people. They
+            don't print their own.
+          </p>
+        </div>
+        <FlowDiagram />
+      </div>
+    </Article>
+
+    <Article numeral="II" title="Verification" id="art-verification">
+      <p class="prose intro">
+        Anyone can run an economy in their community. To draw money from the reserve, a community,
+        bot, or platform applies to the bank and gets verified first.
+      </p>
+      <dl class="ledger">
+        <div class="ledger-row">
+          <dt>Scope</dt>
+          <dd>
+            What is applying: a single community, a bot that runs across many communities, or a
+            platform built on Fluxer.
+          </dd>
+          <dd class="ledger-value">Community, bot, platform</dd>
+        </div>
+        <div class="ledger-row">
+          <dt>Size</dt>
+          <dd>A community has to be big enough for an economy to mean something.</dd>
+          <dd class="ledger-value">Threshold not set</dd>
+        </div>
+        <div class="ledger-row">
+          <dt>Allowance</dt>
+          <dd>Each scope gets its own ceiling on how much money it can receive.</dd>
+          <dd class="ledger-value">Set by policy</dd>
+        </div>
+      </dl>
+    </Article>
+
+    <Article numeral="III" title="Taxes" id="art-taxes">
+      <p class="statement">
+        Money comes back. The bank takes a tax on certain actions, which returns money to the
+        reserve instead of letting it pile up in circulation.
+      </p>
+      <p class="aside">Which actions are taxed, and at what rate, is still open.</p>
+    </Article>
+
+    <Article numeral="IV" title="Monetary policy" id="art-policy">
+      <div class="split split-policy">
+        <div class="prose">
+          <p>
+            The bank publishes how much new money it can issue in a given period. Communities can
+            plan around a number they can read, instead of guessing what the bank might do.
+          </p>
+          <p>The limit will move over time, and every new limit is public too.</p>
+        </div>
+        <aside class="policy-sheet" aria-labelledby="policy-sheet-title">
+          <div class="sheet-head">
+            <h4 id="policy-sheet-title">Issuance policy</h4>
+            <span class="sheet-status">Example, not set</span>
+          </div>
+          <dl>
+            <div class="sheet-row">
+              <dt>Maximum new money</dt>
+              <dd class="figure">100,000</dd>
+            </div>
+            <div class="sheet-row">
+              <dt>Per period</dt>
+              <dd>1 month</dd>
+            </div>
+          </dl>
+          <p class="sheet-note">
+            Figure taken from the original concept to show the shape of a policy. The real limit
+            hasn't been decided.
+          </p>
+        </aside>
+      </div>
+    </Article>
+
+    <Article numeral="V" title="Stats and requests" id="art-requests">
+      <div class="split split-requests">
+        <p class="prose">
+          Verified communities get statistics on their own economy. When the numbers show they're
+          running short, they can ask the bank for more.
+        </p>
+        <ol class="request-flow">
+          <li>
+            <span class="step figure" aria-hidden="true">1</span>
+            <span>A community requests more money.</span>
+          </li>
+          <li>
+            <span class="step figure" aria-hidden="true">2</span>
+            <span>The bank checks it against that community's stats and the published limit.</span>
+          </li>
+          <li>
+            <span class="step figure" aria-hidden="true">3</span>
+            <span>The money is issued from the reserve, or the request is declined.</span>
+          </li>
+        </ol>
+      </div>
+    </Article>
+  </section>
+
+  <section id="no-blockchain" class="no-chain" aria-labelledby="no-chain-title">
+    <div class="wrap no-chain-inner">
+      <h2 id="no-chain-title" class="visually-hidden">Why no blockchain</h2>
+      <p class="pull">Fluxer is going to change. The bank has to be able to change with it.</p>
+      <p class="no-chain-body">
+        That's why there's no blockchain. A chain would lock today's rules in place, and these rules
+        will be rewritten more than once as Fluxer grows. The ledger is a regular database run by the
+        bank, and the rules live in a policy anyone can read.
+      </p>
+    </div>
+  </section>
+
+  <section id="status" class="status wrap" aria-labelledby="status-title">
+    <h2 id="status-title">Where this stands</h2>
+    <div class="status-cols">
+      <div>
+        <h3>Exists today</h3>
+        <ul>
+          <li>This page</li>
+          <li>The idea, open for discussion</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Doesn't exist yet</h3>
+        <ul>
+          <li>The bank itself</li>
+          <li>Accounts and balances</li>
+          <li>Any currency</li>
+          <li>Verification</li>
+        </ul>
+      </div>
+    </div>
+    <div class="status-cta">
+      <p>Running a community or building a bot that would use this? Say what it would need.</p>
+      <CommunityLink />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: one focal point, the headline. The mark balances it on wide screens. */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-6);
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    line-height: 1.02;
+    max-width: 13ch;
+  }
+
+  .lede {
+    margin-top: var(--space-3);
+    max-width: 38rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  }
+
+  .proposal-note {
+    margin-top: var(--space-2);
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .hero :global(.hero-mark) {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+    justify-self: end;
+  }
+
+  /* Charter */
+  .charter {
+    padding-bottom: var(--space-5);
+  }
+
+  .charter-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-2) var(--space-5);
+    padding-bottom: var(--space-4);
+  }
+
+  .charter-head h2 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+  }
+
+  .charter-head p {
+    color: var(--muted);
+    max-width: 34rem;
+  }
+
+  .prose {
+    max-width: 36rem;
+  }
+
+  .prose p + p {
+    margin-top: var(--space-2);
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .split-diagram {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .split-policy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  }
+
+  .split-requests {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  /* Article II: a ruled ledger, three columns on wide screens. */
+  .intro {
+    margin-bottom: var(--space-3);
+  }
+
+  .ledger {
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) 13rem;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  .ledger dt {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .ledger dd {
+    margin: 0;
+  }
+
+  .ledger-value {
+    color: var(--muted);
+    font-style: italic;
+    text-align: right;
+  }
+
+  /* Article III: a single statement, set large. */
+  .statement {
+    max-width: 30ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.25;
+  }
+
+  .aside {
+    margin-top: var(--space-3);
+    color: var(--muted);
+  }
+
+  /* Article IV: the policy sheet is the only raised surface on the page. */
+  .policy-sheet {
+    padding: var(--space-3);
+    background: var(--panel);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .sheet-head h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.35rem;
+  }
+
+  .sheet-status {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--brass);
+    border-radius: 2px;
+    color: var(--brass);
+    font-size: 0.9rem;
+  }
+
+  .policy-sheet dl {
+    margin: 0;
+  }
+
+  .sheet-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sheet-row dt {
+    color: var(--muted);
+  }
+
+  .sheet-row dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .sheet-note {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Article V: the request path as ruled rows. */
+  .request-flow {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .request-flow li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  .step {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.1;
+    color: var(--muted);
+  }
+
+  /* Why no blockchain: the page's one full-bleed break. */
+  .no-chain {
+    background: var(--panel);
+    border-block: 1px solid var(--rule);
+  }
+
+  .no-chain-inner {
+    padding-block: var(--space-6);
+  }
+
+  .pull {
+    max-width: 20ch;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5.5vw, 4.2rem);
+    line-height: 1.05;
+  }
+
+  .no-chain-body {
+    margin-top: var(--space-4);
+    margin-left: auto;
+    max-width: 34rem;
+    color: var(--muted);
+  }
+
+  /* Status */
+  .status {
+    padding-block: var(--space-6);
+  }
+
+  .status h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .status-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    max-width: 48rem;
+  }
+
+  .status h3 {
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--rule-strong);
+    font-size: 1.35rem;
+  }
+
+  .status ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .status li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .status-cols > div:last-child li {
+    color: var(--muted);
+  }
+
+  .status-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .status-cta p {
+    max-width: 30rem;
+  }
+
+  @media (max-width: 60rem) {
+    .split-diagram,
+    .split-policy,
+    .split-requests {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ledger-row {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+
+    .ledger-value {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      padding-block: var(--space-5);
+    }
+
+    .hero :global(.hero-mark) {
+      max-width: 9rem;
+      justify-self: start;
+      grid-row: 1;
+    }
+
+    .charter-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ledger-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+
+    .ledger-value {
+      grid-column: 1;
+    }
+
+    .status-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .no-chain-inner,
+    .status {
+      padding-block: var(--space-5);
+    }
+
+    .actions :global(.btn),
+    .status-cta :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

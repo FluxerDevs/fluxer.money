@@ -1,0 +1,115 @@
+---
+// The loop from Article I: reserve -> communities -> members -> taxes -> reserve.
+---
+
+<figure class="flow">
+  <svg viewBox="0 0 420 360" role="img" aria-labelledby="flow-title flow-desc">
+    <title id="flow-title">How money moves through the system</title>
+    <desc id="flow-desc">
+      The reserve issues new money to verified communities. Communities pay it out to their
+      members. Members spend it, and taxed actions return part of it to the reserve.
+    </desc>
+    <defs>
+      <marker
+        id="flow-arrow"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" class="arrowhead"></path>
+      </marker>
+    </defs>
+
+    <g class="edges">
+      <path d="M285 40Q328 40 328 150" marker-end="url(#flow-arrow)"></path>
+      <path d="M328 206Q328 320 291 320" marker-end="url(#flow-arrow)"></path>
+      <path d="M135 320Q83 320 83 210" marker-end="url(#flow-arrow)"></path>
+      <path d="M83 154Q83 40 129 40" marker-end="url(#flow-arrow)"></path>
+    </g>
+
+    <g class="edge-labels">
+      <text x="304" y="96" text-anchor="end"><tspan x="304">issues</tspan><tspan x="304" dy="18">new money</tspan></text>
+      <text x="304" y="258" text-anchor="end"><tspan x="304">pays out to</tspan><tspan x="304" dy="18">members</tspan></text>
+      <text x="108" y="258"><tspan x="108">spending on</tspan><tspan x="108" dy="18">taxed actions</tspan></text>
+      <text x="108" y="96"><tspan x="108">returns to</tspan><tspan x="108" dy="18">the reserve</tspan></text>
+    </g>
+
+    <g class="node node-reserve">
+      <rect x="135" y="16" width="150" height="48"></rect>
+      <text x="210" y="46" text-anchor="middle">Reserve</text>
+    </g>
+    <g class="node">
+      <rect x="236" y="154" width="180" height="52"></rect>
+      <text x="326" y="186" text-anchor="middle">Verified communities</text>
+    </g>
+    <g class="node">
+      <rect x="135" y="296" width="150" height="48"></rect>
+      <text x="210" y="326" text-anchor="middle">Members</text>
+    </g>
+    <g class="node">
+      <rect x="8" y="154" width="150" height="52"></rect>
+      <text x="83" y="186" text-anchor="middle">Taxes</text>
+    </g>
+  </svg>
+  <figcaption>The loop. New money only enters at the top.</figcaption>
+</figure>
+
+<style>
+  .flow {
+    margin: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 30rem;
+    font-family: var(--font-body);
+  }
+
+  .edges path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .arrowhead {
+    fill: var(--ink);
+  }
+
+  .edge-labels text {
+    fill: var(--muted);
+    font-size: 15px;
+  }
+
+  .node rect {
+    fill: var(--panel);
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+    rx: 2px;
+  }
+
+  .node text {
+    fill: var(--paper);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .node-reserve rect {
+    stroke: var(--brass);
+    stroke-width: 1.5;
+  }
+
+  .node-reserve text {
+    fill: var(--brass);
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>
