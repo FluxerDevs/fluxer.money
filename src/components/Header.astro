@@ -1,0 +1,178 @@
+---
+import Mark from './Mark.astro';
+
+interface Props {
+  showNav?: boolean;
+}
+
+const { showNav = true } = Astro.props;
+
+const links = [
+  { href: '/#charter', label: 'Charter' },
+  { href: '/#no-blockchain', label: 'Why no blockchain' },
+  { href: '/#status', label: 'Status' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <Mark size={34} />
+      <span class="wordmark">fluxer.money</span>
+    </a>
+
+    {
+      showNav && (
+        <nav class="nav" aria-label="Main">
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-list"
+          >
+            Menu
+          </button>
+          <ul id="nav-list" class="nav-list">
+            {links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const list = document.getElementById('nav-list');
+
+  if (toggle && list) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      list.dataset.open = String(open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    list.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 4.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--paper);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .nav-list a:hover {
+    color: var(--ink-hover);
+    text-decoration: underline;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 44rem) {
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: var(--paper);
+      font: 500 1rem/1 var(--font-body);
+      cursor: pointer;
+    }
+
+    .menu-toggle[aria-expanded='true'] {
+      border-color: var(--brass);
+    }
+
+    .nav-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: var(--space-1) var(--gutter) var(--space-2);
+      background: var(--vault);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-list[data-open='true'] {
+      display: flex;
+    }
+
+    .nav-list li + li {
+      border-top: 1px solid var(--rule);
+    }
+
+    .nav-list a {
+      display: flex;
+      min-height: 48px;
+    }
+  }
+</style>

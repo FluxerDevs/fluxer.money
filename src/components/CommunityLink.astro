@@ -1,0 +1,19 @@
+---
+import { FLUXER_INVITE_URL } from '../config';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+}
+
+const { variant = 'secondary' } = Astro.props;
+---
+
+{
+  FLUXER_INVITE_URL ? (
+    <a class:list={['btn', `btn-${variant}`]} href={FLUXER_INVITE_URL} rel="noopener">
+      Discuss it on Fluxer
+    </a>
+  ) : (
+    <span class="btn btn-pending">Fluxer community: link coming soon</span>
+  )
+}
