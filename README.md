@@ -23,4 +23,4 @@ uses Cookie's signature.
 
 <a href="https://cookie.fluxer.name"><img src="public/cookie.png" width="24" height="24" align="center" alt=""> made by Cookie</a>
 
-Baked by the community, for the community. Not an official Fluxer project.
+Baked by the community, for the community. This project is not run by, endorsed by, or affiliated with Fluxer Platform AB.
