@@ -41,8 +41,8 @@ The [signature repository](https://github.com/FluxerDevs/signature) (private) is
 
 What is specific to this site:
 - It lives in `src/components/Footer.astro`, so every page that uses the base layout has it. The README ends with it too. Don't add it anywhere else.
-- Nothing sits below it: on wide screens it shares a row with the rest of the footer, and on narrow ones it is the last item on the page.
+- The footer is only the shared unofficial line and the signature, centred, with the signature as the last item on the page.
 - The bubble takes its colors from the tokens above: `--paper` on `--panel` with a `--rule` border.
 - Its pill shape and soft shadow are the only exceptions to the 4px radius and to "no shadows", because they belong to the signature.
-- The shared unofficial line comes first in the footer. The sentence about Fluxer Platform AB stays after it, because a proposal for a bank needs the explicit disclaimer.
+- The shared line is the only disclaimer in the footer. Don't explain further there that the site is unofficial.
 - `public/cookie.png` is a copy of the icon. Replace it only with a newer copy from the signature repository.

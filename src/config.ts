@@ -5,8 +5,6 @@ export const SITE = {
     'An unofficial proposal for a central bank that runs community economies on Fluxer: one shared reserve, verified communities, and a public limit on new money.',
 };
 
-export const FLUXER_APP_URL = 'https://fluxer.app';
-
 // While empty, every "Discuss it on Fluxer" button renders as a visible
 // "link coming soon" label instead of a link.
 export const FLUXER_INVITE_URL = 'https://fluxer.gg/dh9m2Iqo';
